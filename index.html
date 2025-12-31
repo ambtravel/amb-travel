@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMB Travel - Blog de Călătorii</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f7f7f7;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(45deg, #ff5bbd, #ff8ad6);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    nav {
+      background: white;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      border-bottom: 1px solid #ddd;
+    }
+    nav a {
+      color: #ff2fa7;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 15px;
+    }
+    .post {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .post h2 {
+      margin-top: 0;
+      color: #ff2fa7;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #fff;
+      border-top: 1px solid #ddd;
+      margin-top: 30px;
+      font-size: 14px;
+      color: #777;
+    }
+    .add-post {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #ff2fa7;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>AMB Travel – Blogul Meu de Călătorii</header>
+  <nav>
+    <a href="#">Acasă</a>
+    <a href="#">Jurnal de călătorie</a>
+    <a href="#">Ghiduri & Sfaturi</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <div class="container">
+    <div class="add-post">
+      <h2>Scrie o nouă experiență</h2>
+      <input id="title" type="text" placeholder="Titlul experienței tale" />
+      <textarea id="content" rows="5" placeholder="Povestește experiența ta…"></textarea>
+      <button onclick="addPost()">Publică</button>
+    </div>
+
+    <div id="posts"></div>
+  </div>
+
+  <footer>© 2025 AMB Travel – Călătorește mai mult, trăiește mai frumos.</footer>
+
+  <script>
+    // Salvează postările în browser (localStorage)
+    const postsContainer = document.getElementById('posts');
+
+    function renderPosts() {
+      postsContainer.innerHTML = '';
+      const posts = JSON.parse(localStorage.getItem('blogPosts') || '[]');
+      posts.reverse().forEach(p => {
+        const post = document.createElement('div');
+        post.className = 'post';
+        post.innerHTML = `<h2>${p.title}</h2><p>${p.content}</p>`;
+        postsContainer.appendChild(post);
+      });
+    }
+
+    function addPost() {
+      const title = document.getElementById('title').value;
+      const content = document.getElementById('content').value;
+      if (!title || !content) { alert('Completează titlul și conținutul.'); return; }
+      const posts = JSON.parse(localStorage.getItem('blogPosts') || '[]');
+      posts.push({ title, content });
+      localStorage.setItem('blogPosts', JSON.stringify(posts));
+      document.getElementById('title').value = '';
+      document.getElementById('content').value = '';
+      renderPosts();
+    }
+
+    // Încarcă postările la deschidere
+    renderPosts();
+  </script>
+</body>
+</html>
